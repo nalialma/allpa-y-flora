@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allpa y Flora - Raíces ancestrales, cura natural</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+    
+    <!-- Three.js para elementos 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Leaflet para mapa -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Cursor personalizado -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+
+   <!-- Splash Screen Mejorado -->
+    <div id="splash" class="splash-screen">
+        <div class="glitch-container">
+            <div class="vine-orbit">
+                <div class="vine-particle"></div>
+                <div class="vine-particle"></div>
+                <div class="vine-particle"></div>
+                <div class="vine-particle"></div>
+                <div class="vine-particle"></div>
+                <div class="vine-particle"></div>
+            </div>
+            
+            <div id="splash-logo" class="brutalist-box">
+                <div class="logo-3d-container">
+                    <img id="logo-image" src="imagen/allpa y flora-Photoroom.png" alt="Allpa y Flora Logo">
+                </div>
+                <div id="logo-text" class="glitch" data-text="ALLPA Y FLORA">
+                    ALLPA<br>Y<br>FLORA
+                </div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas 3D Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation brutalist -->
+    <nav class="nav-brutalist">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-symbol">🌿</span>
+                <span class="logo-title">ALLPA Y FLORA</span>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                <li><a href="#ubicaciones" class="nav-link">Ubicaciones</a></li>
+                <li><a href="#contacto" class="nav-link brutalist-cta">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header Hero con efecto 3D -->
+    <header class="hero-section">
+        <div class="hero-grid">
+            <div class="grid-noise"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-badge brutalist-badge">
+                <span class="badge-icon">🌱</span>
+                <span>FUNDACIÓN ANCESTRAL</span>
+            </div>
+            
+            <h1 class="hero-title glitch-title" data-text="ALLPA Y FLORA">
+                <span class="title-line">ALLPA</span>
+                <span class="title-line">Y FLORA</span>
+            </h1>
+            
+            <div class="hero-slogans">
+                <p class="slogan-item" data-aos="fade-up">🌿 Raíces ancestrales, cura natural</p>
+                <p class="slogan-item" data-aos="fade-up" data-aos-delay="100">🌾 Sembrando plantas, sanando vidas</p>
+                <p class="slogan-item" data-aos="fade-up" data-aos-delay="200">✨ Sabiduría de la tierra, medicina del alma</p>
+            </div>
+
+            <div class="hero-cta-group">
+                <a href="#contacto" class="btn-brutalist btn-primary">
+                    <span>Iniciar Sanación</span>
+                    <span class="btn-shadow"></span>
+                </a>
+                <a href="#nosotros" class="btn-brutalist btn-secondary">
+                    <span>Conocer Más</span>
+                    <span class="btn-shadow"></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-decoration">
+            <div class="floating-card card-1">
+                <div class="card-icon">🌿</div>
+                <div class="card-text">Cultivo Sagrado</div>
+            </div>
+            <div class="floating-card card-2">
+                <div class="card-icon">🍃</div>
+                <div class="card-text">Sanación Ancestral</div>
+            </div>
+            <div class="floating-card card-3">
+                <div class="card-icon">🌾</div>
+                <div class="card-text">Comunidad</div>
+            </div>
+        </div>
+
+      
+    </header>
+
+    <!-- Rotating Message mejorado -->
+    <div class="message-brutalist">
+        <div class="message-container">
+            <div class="message-icon">🌿</div>
+            <div class="rotating-message">
+                En el corazón de la tierra late un remedio antiguo. En Allpa y Flora cultivamos plantas etnogénicas con sabiduría ancestral, guiando almas hacia la sanación de las adicciones. No se trata de huir del dolor, sino de encontrar el camino de regreso a uno mismo.
+            </div>
+            <div class="message-tagline">
+                <span class="tagline-icon">🌱</span>
+                Donde la naturaleza sana lo que el mundo rompió
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Sección Nosotros con tarjetas 3D -->
+        <section id="nosotros" class="section-brutalist">
+            <div class="section-header">
+                <span class="section-badge">QUIÉNES SOMOS</span>
+                <h2 class="section-title">Nuestra Misión</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card card-3d" data-tilt>
+                    <div class="card-corner corner-tl"></div>
+                    <div class="card-corner corner-tr"></div>
+                    <div class="card-corner corner-bl"></div>
+                    <div class="card-corner corner-br"></div>
+                    
+                    <div class="card-icon-large">🌱</div>
+                    <h3>Sabiduría Ancestral</h3>
+                    <p>En <strong>Allpa y Flora</strong> nos dedicamos al cultivo, poda y cuidado de plantas etnogénicas, conectando la sabiduría ancestral con prácticas modernas de sanación. Trabajamos desde el respeto profundo a la tierra y a los saberes indígenas.</p>
+                </div>
+
+                <div class="content-card card-3d" data-tilt>
+                    <div class="card-corner corner-tl"></div>
+                    <div class="card-corner corner-tr"></div>
+                    <div class="card-corner corner-bl"></div>
+                    <div class="card-corner corner-br"></div>
+                    
+                    <div class="card-icon-large">🍃</div>
+                    <h3>Plantas Maestras</h3>
+                    <p>Creemos que las plantas no son solo vegetación: son maestras. A través de ellas, acompañamos procesos terapéuticos basados en evidencia, respeto y conciencia, ayudando a quienes buscan sanar adicciones desde la raíz.</p>
+                </div>
+
+                <div class="content-card card-3d" data-tilt>
+                    <div class="card-corner corner-tl"></div>
+                    <div class="card-corner corner-tr"></div>
+                    <div class="card-corner corner-bl"></div>
+                    <div class="card-corner corner-br"></div>
+                    
+                    <div class="card-icon-large">✨</div>
+                    <h3>Transformación</h3>
+                    <p>Promovemos el uso sagrado y responsable de plantas medicinales como herramienta de transformación personal y comunitaria, reconectando con la esencia más profunda del ser.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Servicios con diseño neobrutalista -->
+        <section id="servicios" class="section-brutalist section-alt">
+            <div class="section-header">
+                <span class="section-badge">LO QUE HACEMOS</span>
+                <h2 class="section-title">Nuestros Servicios</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-item" data-service="1">
+                    <div class="service-number">01</div>
+                    <div class="service-icon">🌱</div>
+                    <h3 class="service-title">Cultivo Responsable</h3>
+                    <p class="service-description">Cultivamos plantas etnogénicas con técnicas sostenibles y respeto a los ciclos naturales de la tierra.</p>
+                    <div class="service-tag">Sostenible</div>
+                </div>
+
+                <div class="service-item" data-service="2">
+                    <div class="service-number">02</div>
+                    <div class="service-icon">✂️</div>
+                    <h3 class="service-title">Poda Especializada</h3>
+                    <p class="service-description">Mantenemos la salud y vitalidad de cada planta con conocimiento tradicional y técnico.</p>
+                    <div class="service-tag">Expertise</div>
+                </div>
+
+                <div class="service-item" data-service="3">
+                    <div class="service-number">03</div>
+                    <div class="service-icon">🌿</div>
+                    <h3 class="service-title">Acompañamiento Terapéutico</h3>
+                    <p class="service-description">Creamos espacios de sanación donde la tierra, las plantas y el acompañamiento humano transforman vidas.</p>
+                    <div class="service-tag">Sanación</div>
+                </div>
+
+                <div class="service-item" data-service="4">
+                    <div class="service-number">04</div>
+                    <div class="service-icon">📚</div>
+                    <h3 class="service-title">Educación Ancestral</h3>
+                    <p class="service-description">Promovemos el conocimiento sobre el uso sagrado de plantas medicinales y su rol en la sanación comunitaria.</p>
+                    <div class="service-tag">Conocimiento</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Mapa con efecto retro -->
+        <section id="ubicaciones" class="section-brutalist">
+            <div class="section-header">
+                <span class="section-badge">NUESTRO ALCANCE</span>
+                <h2 class="section-title">Lugares Donde Trabajamos</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="map-container-brutalist">
+                <div class="map-frame">
+                    <div class="map-corner corner-tl"></div>
+                    <div class="map-corner corner-tr"></div>
+                    <div class="map-corner corner-bl"></div>
+                    <div class="map-corner corner-br"></div>
+                    <div id="map" class="map-interactive"></div>
+                </div>
+                <p class="map-description">Nuestra fundación ha llevado su trabajo de sanación y cultivo a diversas comunidades, dejando semillas de transformación en cada lugar.</p>
+            </div>
+        </section>
+
+        <!-- Sección Contacto -->
+        <section id="contacto" class="section-brutalist section-contact">
+            <div class="section-header">
+                <span class="section-badge">CONECTA CON NOSOTROS</span>
+                <h2 class="section-title">¿Listo para Sanar?</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="contact-intro">
+                <p class="contact-message">¿Has perdido el rumbo? No estás solo. En Allpa y Flora creamos espacios de sanación donde la tierra, las plantas y el acompañamiento humano se unen para sanar adicciones desde la raíz.</p>
+                <div class="contact-tagline">
+                    <span class="tagline-symbol">🌱</span>
+                    Cultivamos cura, cultivamos comunidad, cultivamos futuro
+                </div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon-wrapper">
+                        <div class="contact-icon">📧</div>
+                    </div>
+                    <h3>Email</h3>
+                    <a href="mailto:info@allpayflora.org" class="contact-link">info@allpayflora.org</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon-wrapper">
+                        <div class="contact-icon">📱</div>
+                    </div>
+                    <h3>Teléfono</h3>
+                    <a href="tel:+5493871234567" class="contact-link">+54 9 387 123-4567</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon-wrapper">
+                        <div class="contact-icon">📍</div>
+                    </div>
+                    <h3>Ubicación</h3>
+                    <p class="contact-text">Salta, Argentina</p>
+                </div>
+            </div>
+
+            <div class="cta-final">
+                <a href="mailto:info@allpayflora.org" class="btn-brutalist btn-xl">
+                    <span>Inicia tu Proceso de Sanación</span>
+                    <span class="btn-shadow"></span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-brutalist">
+        <div class="footer-pattern"></div>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3 class="footer-logo">ALLPA Y FLORA</h3>
+                <p class="footer-tagline">Un nuevo amanecer nace de la semilla</p>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#nosotros">Nosotros</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#ubicaciones">Ubicaciones</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+
+            <div class="footer-social">
+                <span class="social-title">Síguenos</span>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" aria-label="Facebook">📘</a>
+                    <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+                    <a href="#" class="social-icon" aria-label="WhatsApp">💬</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2025 Allpa y Flora - Todos los derechos reservados</p>
+            <p class="footer-credit">
+                Creado con 🌿 por <a href="#" class="credit-link">Séptima Pacha Co.</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
